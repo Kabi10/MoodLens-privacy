@@ -21,7 +21,7 @@ This Privacy Policy explains how the MoodLens Android application (“MoodLens,�
 
 ### Camera frames and face cues
 
-With camera permission, MoodLens uses the visible camera preview to detect a face and evaluate limited smile and eye-open probabilities with Google ML Kit Face Detection. The app uses these cues to produce conservative check-in labels such as “Happy,” “Neutral,” “Resting,” or “Face detected.”
+With camera permission, MoodLens uses the visible camera preview to detect a face and evaluate limited smile and eye-open probabilities with Google ML Kit Face Detection. Google Play services delivers the detector module at install time or first use; after delivery, inference runs on the device. The app uses these cues to produce conservative check-in labels such as “Happy,” “Neutral,” “Resting,” or “Face detected.”
 
 Camera frames are processed transiently on the device. The MoodLens 2.0 check-in path does not save or upload those frames, create a face template, perform face recognition, or attempt to identify a person. ML Kit states that its API inputs and outputs remain on-device. MoodLens may separately back up the saved mood label and score metadata only through the user-enabled paths described below.
 
