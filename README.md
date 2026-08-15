@@ -5,7 +5,7 @@
 
 **Canonical policy URL:** [https://kabi10.github.io/MoodLens-privacy/](https://kabi10.github.io/MoodLens-privacy/)
 
-This Privacy Policy explains how the MoodLens Android application (“MoodLens,” “the app,” “we,” or “us”), package name `com.senthapps.moodlens`, handles information. MoodLens is maintained by the MoodLens project maintainer under the public GitHub account [Kabi10](https://github.com/Kabi10). No separate legal entity, postal address, or contact email is represented by this policy.
+This Privacy Policy explains how the MoodLens Android application (“MoodLens,” “the app,” “we,” or “us”), package name `com.senthapps.moodlens`, handles information. MoodLens is maintained by the MoodLens project maintainer under the public GitHub account [Kabi10](https://github.com/Kabi10). Privacy and support inquiries can be sent to [kabilan321@gmail.com](mailto:kabilan321@gmail.com). No separate legal entity or postal address is represented by this policy.
 
 ## Summary
 
@@ -13,6 +13,7 @@ This Privacy Policy explains how the MoodLens Android application (“MoodLens,�
 - MoodLens saves mood-history records in the app's local Room database.
 - MoodLens-managed cloud backup is off by default. Firebase/Drive uploads begin only after the user enables backup; Google Drive also requires the user to connect a Google account.
 - Backup records do not contain camera image bytes or local image paths.
+- MoodLens 2.0 opts out of Android Auto Backup and explicitly excludes app-private mood history from its Android cloud-backup and device-transfer rules.
 - Google ML Kit may send limited SDK diagnostic and utilization metrics to Google; those metrics do not include camera images or face-analysis outputs.
 - MoodLens does not sell personal data, show ads, or use data for advertising.
 
@@ -22,7 +23,7 @@ This Privacy Policy explains how the MoodLens Android application (“MoodLens,�
 
 With camera permission, MoodLens uses the visible camera preview to detect a face and evaluate limited smile and eye-open probabilities with Google ML Kit Face Detection. The app uses these cues to produce conservative check-in labels such as “Happy,” “Neutral,” “Resting,” or “Face detected.”
 
-Camera frames are processed transiently on the device. The MoodLens 2.0 check-in path does not save or upload those frames, create a face template, perform face recognition, or attempt to identify a person. ML Kit states that its API inputs and outputs remain on-device.
+Camera frames are processed transiently on the device. The MoodLens 2.0 check-in path does not save or upload those frames, create a face template, perform face recognition, or attempt to identify a person. ML Kit states that its API inputs and outputs remain on-device. MoodLens may separately back up the saved mood label and score metadata only through the user-enabled paths described below.
 
 ### Local mood history
 
@@ -66,9 +67,9 @@ Although face inputs and outputs stay on-device, Google states that ML Kit SDKs 
 
 Google uses this information for diagnostics, usage analytics, maintenance, improvement, and abuse prevention. MoodLens does not receive camera pixels or personal face results through those metrics. Google states that the listed ML Kit data is encrypted in transit and is not transferred by ML Kit to third parties.
 
-### Android system backup
+### Android system backup and device transfer
 
-The app currently permits Android's system backup and device-transfer mechanisms. Depending on a user's device and Google/Android backup settings, Android may back up app files or restore them to another device. Users control system backup through device settings. This platform backup is separate from MoodLens's Firebase and Google Drive paths and is not controlled by the in-app cloud-backup switch.
+MoodLens 2.0 sets `android:allowBackup="false"`. Its API 31+ extraction rules explicitly exclude every supported app-private domain from both cloud backup and device transfer, and its legacy full-backup rules exclude the same domains. Under the app's Android backup configuration, MoodLens files, the Room database, and preferences are excluded from Android Auto Backup and system device transfer. Users should not rely on Android system restore to preserve MoodLens History.
 
 ### Local technical logs
 
@@ -108,7 +109,7 @@ Information may also be disclosed if required by law or necessary to protect use
 
 ## Retention
 
-- **Local history:** retained until an entry is deleted in History, app storage is cleared, or the app is uninstalled. Android system backup may retain or restore app data according to device settings.
+- **Local history:** retained until an entry is deleted in History, app storage is cleared, or the app is uninstalled. MoodLens opts out of and explicitly excludes local data from Android backup/transfer rules for this release.
 - **Firebase history:** created only after cloud backup is enabled and a constrained upload succeeds. It is maintained as a replace-in-place snapshot for the installation. Turning backup off, deleting local history, clearing app storage, or uninstalling does not itself delete a prior Firebase snapshot.
 - **Google Drive history:** retained in the user's Drive until MoodLens replaces it or the user deletes the app-created file.
 - **Service identifiers and metrics:** retained according to the applicable Google service's policies and controls.
@@ -124,14 +125,15 @@ Users can:
 - turn cloud backup off to cancel pending and future MoodLens Firebase/Drive backup work;
 - delete individual records from the MoodLens History screen;
 - revoke MoodLens's Google account access and delete `mood_history.json` in Google Drive;
-- control Android system backup in device settings; and
 - clear MoodLens storage or uninstall the app to remove its current local data.
+
+MoodLens does not offer a user-facing app account, MoodLens registration flow, or MoodLens profile. Firebase anonymous authentication is used only as a backend service identity after cloud backup is enabled. Optional Google Drive authorization connects an existing Google account for a user-selected Drive feature; it does not create a MoodLens app account.
 
 The current app does not provide a verified command that deletes an already uploaded Firebase snapshot. Turning backup off, deleting a local entry, clearing app storage, or uninstalling must not be treated as remote deletion. Users can delete the app-created Google Drive file through Google Drive.
 
-For privacy questions, open an issue at [MoodLens Privacy issues](https://github.com/Kabi10/MoodLens-privacy/issues). GitHub issues are public: do not post mood records, account tokens, device identifiers, or other sensitive information. Ask the maintainer to establish a private follow-up channel. This contact route is not an automatic remote-deletion mechanism.
+For privacy questions or requests, email [kabilan321@gmail.com](mailto:kabilan321@gmail.com). Do not send mood records, account tokens, device identifiers, or other unnecessary sensitive information. The public [MoodLens Privacy issues](https://github.com/Kabi10/MoodLens-privacy/issues) page may be used for non-sensitive policy questions only. These contact routes are not automatic remote-deletion mechanisms.
 
-Depending on applicable law, users may have rights to access, correct, delete, object to processing, restrict processing, or obtain a portable copy of information. Contact the maintainer through the route above; requests will be evaluated and handled as required by applicable law. This does not represent an in-app deletion command or guarantee that a remote record can be identified from information available to the app user.
+Depending on applicable law, users may have rights to access, correct, delete, object to processing, restrict processing, or obtain a portable copy of information. Contact the maintainer by email through the route above; requests will be evaluated and handled as required by applicable law. This does not represent an in-app deletion command or guarantee that a remote record can be identified from information available to the app user.
 
 ## Security
 
@@ -143,11 +145,11 @@ Camera permission is requested for the visible, user-facing check-in screen. If 
 
 ## Children
 
-MoodLens is not directed to children under 13, and the recommended Google Play target audience begins at age 13. We do not knowingly collect personal data from children under 13. A parent or guardian who believes a child submitted data can contact us using the privacy-request process above.
+MoodLens is intended for adults, and the recommended Google Play target audience for the current release is Ages 18 and over only. The app is not directed to children or minors and has no minor-specific consent or parental-control flow. A parent or guardian who believes a child submitted data can contact us using the privacy-request process above.
 
 ## Wellness disclaimer
 
-MoodLens is a self-reflection tool, not a medical device. Its labels are limited estimates based on visible smile and eye-open cues. They are not a diagnosis, do not establish a person's emotional or mental-health state, and are not medical advice. Users should seek qualified professional help for health concerns or emergencies.
+MoodLens is a self-reflection tool, not a medical device. It does not diagnose, treat, cure, or prevent any medical condition. Its labels are limited estimates based on visible smile and eye-open cues; they do not establish a person's emotional or mental-health state. Users should consult a qualified healthcare professional for medical advice, diagnosis, or treatment and contact local emergency services in an emergency.
 
 ## Changes to this policy
 
@@ -156,7 +158,8 @@ We may update this policy when the app, service providers, or legal requirements
 ## Contact
 
 Policy maintainer: **MoodLens project maintainer (GitHub: Kabi10)**  
-Privacy questions: [https://github.com/Kabi10/MoodLens-privacy/issues](https://github.com/Kabi10/MoodLens-privacy/issues)  
+Support and privacy email: [kabilan321@gmail.com](mailto:kabilan321@gmail.com)  
+Public non-sensitive policy issues: [https://github.com/Kabi10/MoodLens-privacy/issues](https://github.com/Kabi10/MoodLens-privacy/issues)  
 Published policy: [https://kabi10.github.io/MoodLens-privacy/](https://kabi10.github.io/MoodLens-privacy/)  
 Public developer profile: [https://github.com/Kabi10](https://github.com/Kabi10)
 
