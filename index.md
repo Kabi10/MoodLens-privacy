@@ -1,6 +1,6 @@
 # MoodLens Privacy Policy
 
-**Effective date:** August 14, 2026  
+**Effective date:** August 14, 2026
 **Last updated:** August 14, 2026
 
 **Canonical policy URL:** [https://kabi10.github.io/MoodLens-privacy/](https://kabi10.github.io/MoodLens-privacy/)
