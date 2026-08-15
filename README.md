@@ -157,10 +157,14 @@ We may update this policy when the app, service providers, or legal requirements
 
 ## Contact
 
-Policy maintainer: **MoodLens project maintainer (GitHub: Kabi10)**  
-Support and privacy email: [kabilan321@gmail.com](mailto:kabilan321@gmail.com)  
-Public non-sensitive policy issues: [https://github.com/Kabi10/MoodLens-privacy/issues](https://github.com/Kabi10/MoodLens-privacy/issues)  
-Published policy: [https://kabi10.github.io/MoodLens-privacy/](https://kabi10.github.io/MoodLens-privacy/)  
+Policy maintainer: **MoodLens project maintainer (GitHub: Kabi10)**
+
+Support and privacy email: [kabilan321@gmail.com](mailto:kabilan321@gmail.com)
+
+Public non-sensitive policy issues: [https://github.com/Kabi10/MoodLens-privacy/issues](https://github.com/Kabi10/MoodLens-privacy/issues)
+
+Published policy: [https://kabi10.github.io/MoodLens-privacy/](https://kabi10.github.io/MoodLens-privacy/)
+
 Public developer profile: [https://github.com/Kabi10](https://github.com/Kabi10)
 
 Do not include sensitive personal information in a public GitHub issue.
